@@ -1,0 +1,41 @@
+﻿<Window x:Class="TFTCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TFTCalculator"
+        Title="金铲铲综合辅助工具箱" Height="850" Width="1600"
+        Background="#F5F7FA" FontFamily="Microsoft YaHei" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- 核心黑魔法：当 CurrentPage 是 CalculatorViewModel 类型时，自动渲染 CalculatorView 界面 -->
+        <DataTemplate DataType="{x:Type local:CalculatorViewModel}">
+            <local:CalculatorView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧导航侧边栏 -->
+        <Border Grid.Column="0" Background="#2B303B">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Text="🛠️ 工具箱导航" Foreground="White" FontSize="20" FontWeight="Bold" Margin="20,0,0,20" />
+
+                <Button Content="📊 阵列计算器" Command="{Binding NavToCalculatorCommand}"
+                        Height="50" Background="#409EFF" Foreground="White" BorderThickness="0" FontSize="16" Cursor="Hand" Margin="10,5" />
+
+                <!-- 预留的未来功能按钮 -->
+                <Button Content="🔮 抽卡概率模拟 (待开发)" IsEnabled="False"
+                        Height="50" Background="Transparent" Foreground="#A3A6AD" BorderThickness="0" FontSize="16" Margin="10,5" />
+
+                <Button Content="⚔️ 阵容克制分析 (待开发)" IsEnabled="False"
+                        Height="50" Background="Transparent" Foreground="#A3A6AD" BorderThickness="0" FontSize="16" Margin="10,5" />
+            </StackPanel>
+        </Border>
+
+        <!-- 右侧主内容区：自动加载 ViewModel 对应的独立 View 页面 -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Margin="10" />
+    </Grid>
+</Window>
